@@ -1,13 +1,14 @@
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { Button, StyleSheet, Text, View } from 'react-native';
+import TextButton from './components/TextButton';
 
 export default function App() {
   const [conteo, setConteo] = useState(0)
 
-  const Contar = () => setConteo(conteo + 1)
+  const contar = () => setConteo(conteo + 1)
 
-  const Reiniciar = () => setConteo(0)
+  const reiniciar = () => setConteo(0)
 
   return (
     <View
@@ -18,18 +19,14 @@ export default function App() {
       </View>
 
       <View style={styles.conteoContainer}>
-        <Text style={styles.conteoTextStyle}>{conteo}</Text>
+        <Text style={styles.conteoTextStyle}>
+          {conteo}
+        </Text>
       </View>
 
       <View style={styles.controlsContainer}>
-        <Button 
-          title='Contar'
-          // onPress={Contar}
-          onPress={() => setConteo(conteo + 1)}/>
-        <Button 
-          title='Reiniciar'
-          // onPress={Reiniciar}
-          onPress={() => setConteo(0)}/>
+        <TextButton title='Contar' onTab={contar}/>
+        <TextButton title='Reiniciar' onTab={reiniciar}/>
       </View>
       
       <StatusBar style="auto" />
@@ -64,5 +61,8 @@ const styles = StyleSheet.create({
     flex: 0,
     flexDirection: 'row',
     justifyContent: 'space-evenly',
+  },
+  buttonStyle: {
+    color: 'red',
   }
 });
